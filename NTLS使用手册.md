@@ -5,11 +5,11 @@
 server端：命令行输入
 openssl s_server -accept 127.0.0.1:4433 -enc_cert test_certs/double_cert/SE.cert.pem -enc_key test_certs/double_cert/SE.key.pem -sign_cert test_certs/double_cert/SS.cert.pem -sign_key test_certs/double_cert/SS.key.pem -enable_ntls
 
-client端(测试ECC-SM2-WITH-SM4-SM3套件)：命令行输入
-openssl s_client -connect 127.0.0.1:4433 -cipher ECC-SM2-WITH-SM4-SM3 -enable_ntls -ntls
+client端(测试ECC-SM2-SM4-CBC-SM3套件)：命令行输入
+openssl s_client -connect 127.0.0.1:4433 -cipher ECC-SM2-SM4-CBC-SM3 -enable_ntls -ntls
 
-client端(测试ECDHE-SM2-WITH-SM4-SM3套件)：命令行输入
-openssl s_client -connect 127.0.0.1:4433 -cipher ECDHE-SM2-WITH-SM4-SM3 -sign_cert test_certs/double_cert/CS.cert.pem -sign_key test_certs/double_cert/CS.key.pem -enc_cert test_certs/double_cert/CE.cert.pem -enc_key test_certs/double_cert/CE.key.pem  -enable_ntls -ntls
+client端(测试ECDHE-SM2-SM4-CBC-SM3套件)：命令行输入
+openssl s_client -connect 127.0.0.1:4433 -cipher ECDHE-SM2-SM4-CBC-SM3 -sign_cert test_certs/double_cert/CS.cert.pem -sign_key test_certs/double_cert/CS.key.pem -enc_cert test_certs/double_cert/CE.cert.pem -enc_key test_certs/double_cert/CE.key.pem  -enable_ntls -ntls
 
 ## 在你的client/server中使用(相关api使用)
 
